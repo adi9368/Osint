@@ -1,0 +1,6 @@
+.venv/
+shadow.db
+__pycache__/
+*.pyc
+uploads/
+local.json

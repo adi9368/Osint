@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>SHADOW OSINT</title>
+<link rel="icon" href="/static/pic.jpg"/>
+<link rel="apple-touch-icon" href="/static/pic.jpg"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<link rel="stylesheet" href="/static/style.css?v=2001"/>
+</head>
+<body>
+
+<div id="gate" class="gate">
+  <div class="gate-box">
+    <div class="gate-logo"><img class="gate-pfp" src="/static/pic.jpg" alt=""/><div>SHADOW OSINT</div></div>
+    <p id="gateSub">what should we call you?</p>
+    <input id="pw" placeholder="your name" autocomplete="off"/>
+    <input id="tfacode" class="hide" placeholder="6-digit 2fa code" inputmode="numeric" autocomplete="one-time-code"/>
+    <button id="gateBtn" class="btn primary">enter</button>
+    <div id="gateErr" class="err"></div>
+    <div class="gate-credit">𝙎𝙃ΔDØW VØRTΞX · @officiall_Blackhat</div>
+  </div>
+</div>
+
+<div id="app" class="app hide">
+  <aside class="side">
+    <div class="side-brand">
+      <span class="mark"><img src="/static/pic.jpg" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%"/></span>
+      <span class="name">SHADOW<span>OSINT</span></span>
+      <span class="collapse">⌗</span>
+    </div>
+    <div class="side-search">
+      <span>⌕</span>
+      <input id="quick" placeholder="Search target…  ⌘K"/>
+    </div>
+
+    <nav class="nav" id="nav">
+      <a class="nav-item on" data-view="home"><i class="ic">⌂</i>Home</a>
+      <a class="nav-item" data-view="agent"><i class="ic">✦</i>Shadow agent</a>
+      <a class="nav-item" data-view="tool" data-kind="nuclear"><i class="ic">⚡</i>Nuclear search</a>
+
+      <div class="nav-label">Intelligence</div>
+      <a class="nav-item" data-view="tool" data-kind="username"><i class="ic">@</i>Username</a>
+      <a class="nav-item" data-view="tool" data-kind="email"><i class="ic">✉</i>Email</a>
+      <a class="nav-item" data-view="tool" data-kind="phone"><i class="ic">☏</i>Phone number</a>
+      <a class="nav-item" data-view="tool" data-kind="domain"><i class="ic">◍</i>Domain</a>
+      <a class="nav-item" data-view="tool" data-kind="ip"><i class="ic">⌁</i>IP intel</a>
+
+      <div class="nav-label">Platforms</div>
+      <a class="nav-item" data-view="tool" data-kind="social" data-plat="instagram"><i class="ic">◎</i>Instagram</a>
+      <a class="nav-item" data-view="tool" data-kind="social" data-plat="tiktok"><i class="ic">♪</i>TikTok</a>
+      <a class="nav-item" data-view="tool" data-kind="social" data-plat="youtube"><i class="ic">▶</i>YouTube</a>
+      <a class="nav-item" data-view="tool" data-kind="social" data-plat="twitter"><i class="ic">✕</i>X / Twitter</a>
+      <a class="nav-item" data-view="tool" data-kind="discord"><i class="ic">◈</i>Discord</a>
+      <a class="nav-item" data-view="tool" data-kind="whatsapp"><i class="ic">✆</i>WhatsApp</a>
+
+      <div class="nav-label">Workspace</div>
+      <a class="nav-item" data-view="graph"><i class="ic">◈</i>Graph</a>
+      <a class="nav-item" data-view="cases"><i class="ic">▤</i>Cases</a>
+      <a class="nav-item" data-view="watch"><i class="ic">◔</i>Watchlist</a>
+      <a class="nav-item" data-view="plugins"><i class="ic">⊞</i>Plugins</a>
+
+      <div class="nav-label">Tools</div>
+      <a class="nav-item" data-view="tool" data-kind="web"><i class="ic">⌕</i>Web search</a>
+      <a class="nav-item" data-view="tool" data-kind="leaks"><i class="ic">✸</i>Leak databases</a>
+      <a class="nav-item" data-view="tool" data-kind="darkweb"><i class="ic">◐</i>Dark web</a>
+      <a class="nav-item" data-view="tool" data-kind="image"><i class="ic">▣</i>Image / machine</a>
+      <a class="nav-item" data-view="tool" data-kind="crypto"><i class="ic">₿</i>Crypto intel</a>
+      <a class="nav-item" data-view="geo"><i class="ic">◉</i>Geolocation</a>
+      <a class="nav-item" data-view="history"><i class="ic">≡</i>History</a>
+      <a class="nav-item" data-view="guide"><i class="ic">?</i>Guide</a>
+      <a class="nav-item" data-view="settings"><i class="ic">⚙</i>Settings</a>
+    </nav>
+
+    <div class="side-user">
+      <div class="avatar"><img src="/static/pic.jpg" alt=""/></div>
+      <div class="uinfo"><b>shadow vortex</b><span>operator · free</span></div>
+      <button id="logout" class="icon-btn" title="lock">⎋</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="crumb" id="crumb">Home</div>
+      <div class="wm">𝙎𝙃ΔDØW VØRTΞX <span>@officiall_Blackhat</span><em id="wmver">v1.0.0</em></div>
+      <div class="top-right">
+        <span class="live" id="live"><b></b> idle</span>
+        <button class="icon-btn" id="bell" title="alerts">◔</button>
+      </div>
+    </header>
+
+    <div class="scroll">
+      <!-- HOME -->
+      <section id="view-home" class="view on">
+        <div class="hero">
+          <h1>Give me a lead. I'll take it from there.</h1>
+          <div class="composer">
+            <textarea id="leadBox" rows="3" placeholder="handle, email, phone, domain, ip, image url, wallet address — anything"></textarea>
+            <div class="comp-bar">
+              <button class="chip" id="modeBtn" data-mode="agent">✦ Agent</button>
+              <button class="chip" id="modeBtn2" data-mode="nuclear">⚡ Nuclear</button>
+              <span class="spacer"></span>
+              <button class="btn primary round" id="leadRun">↑</button>
+            </div>
+          </div>
+          <p class="hero-sub">agent plans the modules · nuclear runs every module</p>
+        </div>
+
+        <div class="grid4">
+          <div class="card">
+            <div class="card-h"><span>Searches</span><span class="tag">30d</span></div>
+            <div class="big" id="statTotal">0</div>
+            <div class="card-sub" id="statSub">no searches yet</div>
+            <div class="bars" id="bars"></div>
+          </div>
+          <div class="card">
+            <div class="card-h"><span>Investigations</span><span class="tag">total</span></div>
+            <div class="big" id="statArch">0</div>
+            <div class="card-sub" id="statLive">0 live</div>
+            <div class="kinds" id="kindStats"></div>
+          </div>
+          <div class="card">
+            <div class="card-h"><span>Findings</span><span class="tag">rows</span></div>
+            <div class="big" id="statFind">0</div>
+            <div class="card-sub">collected across every sweep</div>
+            <div class="rowstat"><div><b id="statToday">0</b><span>today</span></div><div><b id="statWeek">0</b><span>this week</span></div></div>
+          </div>
+        </div>
+
+        <div class="card mt">
+          <div class="card-h"><span>System</span><span class="tag">live</span></div>
+          <div class="rowstat"><div><b id="statProxy">0</b><span>active proxies</span></div><div><b id="statApi">0/0</b><span>api keys</span></div></div>
+          <div id="apiDots" class="apidots"></div>
+        </div>
+
+        <div class="card mt">
+          <div class="card-h"><span>Recent</span><span class="link" data-view="history">view all</span></div>
+          <div id="recent" class="recent"></div>
+        </div>
+      </section>
+
+      <!-- AGENT -->
+      <section id="view-agent" class="view">
+        <div class="chatpage">
+          <div class="chatpage-h">
+            <h1 class="h1">Shadow agent</h1>
+            <button class="linkish" id="chatReset">new conversation</button>
+          </div>
+          <div id="agentThread" class="thread">
+            <div class="bubble bot">hey. i'm shadow agent.<br>give me a handle, email, phone, domain, image or wallet — or just tell me what you're chasing and i'll narrow it down first.</div>
+          </div>
+          <div class="composer thin">
+            <textarea id="agentInput" rows="2" placeholder="talk to the agent…"></textarea>
+            <div class="comp-bar">
+              <span class="mode-note" id="agentMode">chat · tools on demand · llm required</span>
+              <span class="spacer"></span>
+              <button class="btn primary round" id="agentSend">↑</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TOOL -->
+      <section id="view-tool" class="view">
+        <h1 class="h1" id="toolTitle">Username</h1>
+        <p class="sub" id="toolSub"></p>
+        <div class="nuke">
+          <span class="nmark">›</span>
+          <input id="toolInput" placeholder="target"/>
+          <button class="btn primary" id="toolRun">sweep</button>
+        </div>
+        <div id="imgDrop" class="drop mini hide">
+          <div class="drop-ic small">⤒</div>
+          <b>Drop an image</b>
+          <span>or click — url, file, face, anything. thumbnails show below.</span>
+          <input type="file" id="imgFile" accept="image/*" hidden/>
+        </div>
+        <div id="progress" class="prog hide">
+          <div class="pbar"><div id="pfill"></div></div>
+          <div class="pmeta"><span id="pct">0%</span><span id="pnote">queued</span></div>
+          <div id="plog" class="plog"></div>
+        </div>
+        <div id="results" class="results"></div>
+      </section>
+
+      <!-- GEO -->
+      <section id="view-geo" class="view">
+        <h1 class="h1">Where was this taken?</h1>
+        <div class="geo-wrap">
+          <div class="geo-left">
+            <div class="drop" id="drop">
+              <div class="drop-ic">⤒</div>
+              <b>Drop a photo</b>
+              <span>browse or paste · gps exif + reverse pivots</span>
+              <input type="file" id="fileIn" accept="image/*" hidden/>
+            </div>
+            <div class="nuke thin">
+              <span class="nmark">›</span>
+              <input id="geoCoord" placeholder="lat, lon  or  a place name"/>
+              <button class="btn primary" id="geoGo">pin</button>
+            </div>
+            <div id="geoInfo" class="geo-info"></div>
+          </div>
+          <div id="map" class="map"></div>
+        </div>
+      </section>
+
+      <!-- GUIDE -->
+      <section id="view-guide" class="view">
+        <h1 class="h1">Guide</h1>
+        <p class="sub">what every key unlocks, where to get it, and how to run the machine.</p>
+        <div id="guideBody"></div>
+      </section>
+
+      <!-- GRAPH -->
+      <section id="view-graph" class="view">
+        <h1 class="h1">Artifact graph</h1>
+        <p class="sub">every finding is a node. edges carry confidence and provenance.</p>
+        <div class="nuke"><span class="nmark">›</span>
+          <input id="gSeed" placeholder="seed — handle, email, phone, domain or ip"/>
+          <button class="btn primary" id="gExpand">expand</button>
+        </div>
+        <div class="grid3" id="gStats"></div>
+        <div class="card mt"><div class="card-h"><span>Nodes</span><span class="link" id="gRefresh">refresh</span></div>
+          <div id="gNodes" class="recent"></div></div>
+      </section>
+
+      <!-- CASES -->
+      <section id="view-cases" class="view">
+        <h1 class="h1">Cases</h1>
+        <p class="sub">group scans into an investigation.</p>
+        <div class="nuke"><span class="nmark">›</span>
+          <input id="caseName" placeholder="case name"/>
+          <button class="btn primary" id="caseAdd">create</button>
+        </div>
+        <div id="caseList" class="hist"></div>
+      </section>
+
+      <!-- WATCH -->
+      <section id="view-watch" class="view">
+        <h1 class="h1">Watchlist</h1>
+        <p class="sub">re-run targets on a schedule and get notified on new nodes.</p>
+        <div class="nuke"><span class="nmark">›</span>
+          <input id="watchTarget" placeholder="handle / email / domain / ip"/>
+          <select id="watchKind" class="sel">
+            <option>username</option><option>email</option><option>domain</option><option>ip</option>
+          </select>
+          <button class="btn primary" id="watchAdd">watch</button>
+        </div>
+        <div id="watchList" class="hist"></div>
+        <div class="card mt"><div class="card-h"><span>Notifications</span></div><div id="notifList" class="recent"></div></div>
+      </section>
+
+      <!-- PLUGINS -->
+      <section id="view-plugins" class="view">
+        <h1 class="h1">Plugins</h1>
+        <p class="sub">drop a .py in plugins/ — it shows up here.</p>
+        <div id="pluginList" class="hist"></div>
+      </section>
+
+      <!-- HISTORY -->
+      <section id="view-history" class="view">
+        <h1 class="h1">History</h1>
+        <p class="sub">every sweep, archived locally.</p>
+        <div id="hist" class="hist"></div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section id="view-settings" class="view">
+        <h1 class="h1">Settings</h1>
+        <p class="sub">every provider, grouped. add only what you have — the rest is skipped cleanly.</p>
+        <div class="setgroup">
+          <div class="setgroup-h"><b>Session</b><span>no password. just the name we greet you by.</span></div>
+          <div class="setgrid">
+            <div class="sitem"><label>Operator name</label><input id="opName" placeholder="what to call you"/></div>
+            <div class="sitem"><label>Two-factor (TOTP)</label>
+              <button class="btn" id="tfaBtn" style="margin-top:2px">enable 2fa</button>
+              <div id="tfaOut" class="gi" style="margin-top:6px"></div>
+            </div>
+            <div class="sitem"><label>Diagnostics</label>
+              <button class="btn" id="docBtn" style="margin-top:2px">run network test</button>
+              <button class="btn" id="copyDiag" style="margin-top:6px">copy full report</button>
+              <button class="btn" id="seedBtn" style="margin-top:6px">load default keys</button>
+            </div>
+            <div class="sitem"><label>Danger zone</label><button class="btn" id="wipeBtn" style="margin-top:2px">reset instance</button></div>
+          </div>
+        </div>
+        <div id="docOut" class="docout"></div>
+        <div id="setgroups"></div>
+        <div class="savebar">
+          <button class="btn primary" id="saveSet">save config</button>
+          <span id="saveMsg" class="saveMsg"></span>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div id="toasts" class="toasts"></div>
+<div id="chatFab" class="fab hide">✦</div>
+<div id="chat" class="chat hide">
+  <div class="chat-h"><span>shadow agent · chat</span><button id="chatClose" class="icon-btn">✕</button></div>
+  <div id="chatBody" class="chat-body">
+    <div class="msg bot">Give me a lead or ask about the current findings.</div>
+  </div>
+  <div class="chat-in">
+    <input id="chatInput" placeholder="ask…"/>
+    <button id="chatSend" class="btn primary">↑</button>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/static/app.js?v=2001"></script>
+</body>
+</html>

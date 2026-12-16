@@ -1,0 +1,171 @@
+SHADOW OSINT v1.5.1 - OPERATOR GUIDE
+created by SHADOW VORTEX @officiall_Blackhat
+
+------------------------------------------------------------
+START
+------------------------------------------------------------
+1. run ./run.sh
+2. open http://127.0.0.1:1337
+3. create the operator passphrase
+4. WRITE DOWN the recovery code it prints. there is no email reset.
+5. settings -> AI / LLM -> pick a preset -> paste key -> save
+
+------------------------------------------------------------
+HOW THE MACHINE THINKS
+------------------------------------------------------------
+every sweep runs a fixed pipeline:
+
+  collect  ->  rank  ->  patterns  ->  dossier  ->  pivots
+
+collect   live requests to every module that fits the target
+rank      confirmed accounts first, telegram/instagram/tiktok on top,
+          dorks and dead hosts last
+patterns  deterministic cross-checks, no ai involved:
+            - handle reuse across 25+ platforms -> generic handle
+            - email local part == a confirmed handle -> same person
+            - disposable / role / free provider flags
+            - proxy or hosting ip -> not a real location
+            - domain registered < 1 year -> fresh infrastructure
+            - leak provider record counts
+            - repeated onion hosts -> mirrors / seo junk
+dossier   llm writes confirmed / inferences / risk (needs ai key)
+pivots    llm ranks the next leads with confidence
+
+------------------------------------------------------------
+TALKING TO THE AGENT
+------------------------------------------------------------
+the model reads your intent, not keywords. no rule table decides for you.
+say it however you like: "i wanna find this insta whoami_shadow", "dig up that handle",
+"who is behind this email" - it works out the module, runs one tool, then answers.
+it asks a follow-up when the lead is vague, and uses your context ("he likes football")
+to re-read the findings.
+  "hi"                      -> greets you, asks what you need
+  "find handle x"           -> runs the module, reports, asks a follow-up
+  "he likes football"       -> uses that: analyze the scan's comments/posts
+  "find this insta whoami_shadow" -> goes straight to instagram, not a 404 sweep
+  "tiktok mrbeast"          -> tiktok only
+  "youtube mrbeast"         -> youtube only
+  "check 1.1.1.1"           -> ip module
+  "lookup a@b.com"          -> email module
+  "whatsapp +1415..."       -> whatsapp module
+  "retry telegram"          -> reruns the failed part
+it never scans on a greeting and never invents a result.
+if the model is slow, you still get a deterministic summary of the findings.
+
+------------------------------------------------------------
+IMAGE SEARCH
+------------------------------------------------------------
+drop a file or paste a url. the server uploads it to a public mirror
+(needed because yandex/bing only accept a url), then:
+  yandex   -> real matches with thumbnails
+  bing     -> visual matches
+  lens     -> by url
+  saucenao -> file upload, art/anime
+matched thumbnails render as a grid. "open full results" takes you to the engine page.
+
+------------------------------------------------------------
+MODES
+------------------------------------------------------------
+agent     one lead in, the model plans modules, runs them, pivots
+nuclear   everything applicable at once, no planning
+tool      one module, one target, straight answers
+
+------------------------------------------------------------
+MODULES
+------------------------------------------------------------
+username   404 platforms, api checks on the big ones, profile meta
+           extraction (og:title / description / image)
+email      mx, deliverability, gravatar, leak records, breaches
+phone      country, carrier, live whatsapp/telegram checks, leaks
+domain     dns, rdap, certificate transparency, wayback
+ip         geo, asn, rdns, rdap, reputation
+image      url or file, hashes, 6+ reverse engines, ai vision,
+           thumbnail grid of visual matches
+leaks      ahmia onion index (5 passes), leak providers,
+           executed site: searches with relevance filtering
+darkweb    ahmia + duckduckgo onion + torch + intelx
+social     posts, reels, videos and comment threads
+whatsapp   registration + chat link + your own api
+crypto     btc / eth wallet
+geo        dark map, exif gps from photos
+
+------------------------------------------------------------
+READING RESULTS
+------------------------------------------------------------
+patterns      read first. it is the reasoning layer.
+key findings  the short version: what actually landed
+confirmed     blue-chip hits, verified by page content
+soft matches  200-ok pages we could not verify - not proof
+unreachable   network refused - not a negative answer
+dorks         clickable, generated, not yet executed
+
+never report a soft match as found. never report "unreachable"
+as "doesn't exist".
+
+------------------------------------------------------------
+TROUBLESHOOTING
+------------------------------------------------------------
+nothing found on darkweb        tor not running -> run tor
+ahmia returns 0                 query too specific -> widen it
+everything unreachable          your network blocks the host
+agent says offline              no ai key in settings
+comments empty                  no apify key
+image grid empty                no serpapi key
+
+------------------------------------------------------------
+LOGIN
+------------------------------------------------------------
+one field: what should we call you. that is the whole login.
+change it in settings -> session. no password to forget.
+need a clean slate? settings -> reset instance -> type WIPE.
+
+------------------------------------------------------------
+OPSE
+------------------------------------------------------------
+passphrase    scrypt, one operator only
+recovery      code from first boot, hashed, single use reset
+data          shadow.db stays on this machine
+clipboard     never paste keys into chats
+rotate        the demo key shipped in this build is public, replace it
+
+------------------------------------------------------------
+FREE TIERS  (what actually costs money)
+------------------------------------------------------------
+free tier exists:
+  apify         $5 credits every month on the free plan
+  serpapi       100 searches / month free
+  shodan        free api key, limited filters, 1 req/s
+  virustotal    free key, 4 req/min, 500/day
+  abuseipdb     free key, 1000 checks/day
+  ipinfo        free token, 50k/month
+  hunter        25 searches/month free
+  numverify     100 checks/month free
+  etherscan     free key, 5 req/s
+  saucenao      free key, rate limited
+  grey noise    free community endpoint
+  leakcheck     free public check (limited fields)
+  intelx        free account, limited credits
+  llm           groq / openrouter / cerebras have free tiers
+
+genuinely paid:
+  hibp          ~$4/month for api key
+  dehashed      paid only (trial)
+
+free with no key at all:
+  telegram public channels (t.me/s)
+  tiktok mirrors (posts, plays, likes)
+  instagram with your own sessionid cookie
+  yandex reverse image
+  holehe-style email checks
+  web search (duckduckgo / bing rss / marginalia)
+  geolocation (exif + vision + openstreetmap)
+  all dorks, patterns, stats
+
+------------------------------------------------------------
+2FA
+------------------------------------------------------------
+settings -> session -> enable 2fa
+  -> copy the secret into google authenticator / aegis / 1password
+next login asks for name + 6-digit code.
+disable: same button, enter current code.
+lost the device? delete the totp_secret row from shadow.db, or wipe the instance.

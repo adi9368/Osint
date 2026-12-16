@@ -1,0 +1,172 @@
+SHADOW OSINT - API KEYS, THE HONEST LIST
+created by SHADOW VORTEX @officiall_Blackhat
+
+nothing here is mandatory. every missing key is skipped, never faked.
+
+------------------------------------------------------------
+1. AI  (the agent brain)
+------------------------------------------------------------
+needed for: agent planner, dossier, ranked pivots, vision, chat
+how many: 1
+where:
+  opencode zen   https://opencode.ai           (preset ready, key pre-filled)
+  deepseek       https://platform.deepseek.com/api_keys
+  openai         https://platform.openai.com/api-keys
+  openrouter     https://openrouter.ai/keys
+  groq           https://console.groq.com/keys       (free tier)
+  cerebras       https://cloud.cerebras.ai/
+  mistral        https://console.mistral.ai/api-keys
+  together       https://api.together.xyz/settings/api-keys
+  fireworks      https://fireworks.ai/account/api-keys
+  deepinfra      https://deepinfra.com/dash/api_keys
+  xai            https://console.x.ai/
+  moonshot       https://platform.moonshot.cn/
+  nvidia         https://build.nvidia.com/
+  ollama         http://localhost:11434/v1           (local, no key)
+  lm studio      http://localhost:1234/v1            (local, no key)
+
+------------------------------------------------------------
+2. SOCIAL CONTENT  (posts, reels, comments)
+------------------------------------------------------------
+needed for: tiktok / instagram posts + comment threads, youtube videos
+how many: 1 of the two (apify covers the most)
+where:
+  apify          https://console.apify.com/account/integrations
+  youtube data   https://console.cloud.google.com/apis/credentials
+  discord bot    https://discord.com/developers/applications
+
+------------------------------------------------------------
+3. LEAK DATABASES  (the part that finds dumps)
+------------------------------------------------------------
+needed for: email / phone / handle breach records
+how many: 1 minimum, 2-3 for coverage
+where:
+  leakcheck      https://leakcheck.io/
+  dehashed       https://www.dehashed.com/profile      (needs account email too)
+  leakosint      https://leakosint.com/
+  intelx         https://intelx.io/account?tab=developer
+  hibp           https://haveibeenpwned.com/API/Key
+  breachdirectory https://rapidapi.com/rohan-paul/api/breachdirectory
+
+------------------------------------------------------------
+4. INFRASTRUCTURE  (ip, ports, reputation)
+------------------------------------------------------------
+needed for: deeper ip intel, abuse scoring
+how many: 0-3
+where:
+  shodan         https://account.shodan.io/
+  virustotal     https://www.virustotal.com/gui/my-apikey
+  abuseipdb      https://www.abuseipdb.com/account/api
+  greynoise      https://viz.greynoise.io/account/
+  ipinfo         https://ipinfo.io/account/token
+  ipqs           https://www.ipqualityscore.com/user/settings
+  hunter         https://hunter.io/api-keys
+  numverify      https://numverify.com/
+
+------------------------------------------------------------
+5. MEDIA & SEARCH
+------------------------------------------------------------
+needed for: image thumbnails from lens, anime/art source, eth wallet
+how many: 0-2
+where:
+  serpapi        https://serpapi.com/manage-api-key
+  saucenao       https://saucenao.com/user.php
+  etherscan      https://etherscan.io/myapikey
+
+------------------------------------------------------------
+6. THIRD-PARTY PLATFORM APIS  (bring your own)
+------------------------------------------------------------
+purpose: if you own an api that resolves telegram username -> info,
+         instagram, facebook, tiktok, whatsapp, or anything else,
+         paste the url with {q} and {key} placeholders.
+         the agent will call it automatically.
+example url:   https://my-api.com/tg?u={q}&k={key}
+fields: telegram / instagram / facebook / tiktok / whatsapp / custom
+
+------------------------------------------------------------
+7. NETWORK
+------------------------------------------------------------
+tor proxy    run "tor" then socks5h://127.0.0.1:9050  (auto-detected)
+
+------------------------------------------------------------
+WHERE TO GET THEM  (all links, free tier where it exists)
+------------------------------------------------------------
+AI (pick one, all openai-compatible):
+  groq          https://console.groq.com/keys                FREE tier
+  openrouter    https://openrouter.ai/keys                   FREE models
+  cerebras      https://cloud.cerebras.ai                    FREE tier
+  gemini        https://aistudio.google.com/apikey           FREE tier (openai-compat: /v1beta/openai)
+  mistral       https://console.mistral.ai/api-keys           FREE tier
+  deepseek      https://platform.deepseek.com/api_keys        paid, very cheap
+  opencode go   https://opencode.ai                           subscription
+
+EMAIL + PHONE:
+  hunter        https://hunter.io/api-keys                   25/month free
+  numverify     https://numverify.com/                       100/month free
+  ipqs          https://www.ipqualityscore.com/user/settings  free trial
+  holehe-style checks   built in, no key
+
+LEAKS:
+  leakcheck     https://leakcheck.io/                        free public check
+  hibp          https://haveibeenpwned.com/API/Key           ~$4/month
+  dehashed      https://www.dehashed.com/profile             paid / trial
+  leakosint     https://leakosint.com/                       paid
+  intelx        https://intelx.io/account?tab=developer      free limited
+  breachdir     https://rapidapi.com/rohan-paul/api/breachdirectory   free tier
+
+INFRA:
+  shodan        https://account.shodan.io/                   free key (limited)
+  virustotal    https://www.virustotal.com/gui/my-apikey     free 500/day
+  abuseipdb     https://www.abuseipdb.com/account/api        free 1000/day
+  ipinfo        https://ipinfo.io/account/token              free 50k/month
+  greynoise     https://viz.greynoise.io/account/            free community
+
+MEDIA / SOCIAL:
+  serpapi       https://serpapi.com/manage-api-key           100/month free
+  saucenao      https://saucenao.com/user.php                free, rate limited
+  etherscan     https://etherscan.io/myapikey                free
+  apify         https://console.apify.com/account/integrations  $5/month free credits
+  youtube data  https://console.cloud.google.com/apis/credentials  free quota 10k/day
+  discord bot   https://discord.com/developers/applications   free
+  github pat    https://github.com/settings/tokens            free — needed for email→account lookup
+
+FREE, NO KEY:
+  telegram public channels, tiktok mirrors, instagram with your sessionid cookie,
+  yandex reverse image, email holehe checks, web search, geolocation, tor
+
+------------------------------------------------------------
+FREE TIERS AT A GLANCE
+------------------------------------------------------------
+apify $5/mo free · serpapi 100/mo · shodan free key (limited) ·
+virustotal free (500/day) · abuseipdb free (1000/day) · ipinfo 50k/mo ·
+hunter 25/mo · numverify 100/mo · etherscan free · saucenao free · intelx limited
+paid only: HIBP (~$4/mo), DeHashed.
+
+------------------------------------------------------------
+MINIMUM VIABLE SETUP
+------------------------------------------------------------
+1 ai key + 1 leak key = armed. that is 2 keys.
+add serpapi only if you want google lens.
+
+
+------------------------------------------------------------
+FREE PATHS  (no paid api)
+------------------------------------------------------------
+instagram   settings -> instagram sessionid
+            browser -> log in -> devtools -> application -> cookies ->
+            instagram.com -> copy "sessionid" -> paste.
+            gives: profile, followers, posts, likes, comments. your own account, your own read.
+tiktok      free mirror (tikwm / urlebird) - posts, plays, likes, comments count.
+            no key needed.
+telegram    public channel preview t.me/s/<channel> -> recent messages, title, members.
+            works for public channels without any account.
+            private chats: only via mtproto api (my.telegram.org, free app id) - not implemented.
+web search  duckduckgo / bing rss / marginalia - free, sometimes rate-limited.
+image       yandex by-url - free. google lens needs serpapi.
+email       holehe-style checks - free, rate limits are the only cost.
+
+paid only where there is no free route:
+  apify      instagram reels + tiktok comments at depth
+  serpapi    google lens
+  leak*      breach corpora (no free equivalent)
+  shodan     port data

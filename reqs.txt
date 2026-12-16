@@ -1,0 +1,6 @@
+fastapi
+fpdf2
+httpx[socks]
+python-multipart
+uvicorn[standard]
+pytest
